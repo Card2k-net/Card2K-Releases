@@ -31,7 +31,7 @@ Mỗi bản phát hành có:
 | `Card2K-x.y.z.jar.integrity`, `Card2K-x.y.z.jar.integrity.sig` | Chữ ký Ed25519 bằng khoá phát hành chính thức |
 | `card2k-release-public.pem` | Khoá công khai để kiểm chữ ký (cũng có trong repo này) |
 
-Kiểm tra chữ ký (cần Java 11 trở lên): tải [`ReleaseIntegrity.java`](ReleaseIntegrity.java) trong repo này, đặt cùng
+Kiểm tra chữ ký (cần Java 17 trở lên — Java 11 chưa có thuật toán chữ ký Ed25519): tải [`ReleaseIntegrity.java`](ReleaseIntegrity.java) trong repo này, đặt cùng
 thư mục với file JAR, hai file `.integrity`, `.integrity.sig` và `card2k-release-public.pem`, rồi chạy:
 
 ```
