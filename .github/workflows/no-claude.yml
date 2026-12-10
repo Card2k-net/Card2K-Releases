@@ -1,0 +1,36 @@
+# Không ký tên Claude (chủ dự án chốt 10/12: Claude Code không được nằm trong "Contributors" trên GitHub).
+# Mọi lần đẩy (mọi nhánh, kể cả chỉ sửa tài liệu) và mọi PR: báo đỏ nếu lịch sử có commit đứng tên Claude hoặc có dòng
+# "Co-Authored-By: …Claude…", "Generated with Claude Code", "Claude-Session:". Trên máy dev hook commit-msg + pre-push (nguồn: repo EBot scripts/git-hooks/) chặn
+# từ trước khi đẩy; workflow này bắt phần đẩy từ nơi khác (vd. phiên Claude chạy trên cloud). Lọt lên main → viết lại lịch
+# sử như 10/12 (sao lưu bundle, filter-branch, force-push có lease) và báo chủ dự án.
+name: Không ký tên Claude
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  no-claude:
+    name: Không ký tên Claude
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Không có commit ký tên / đứng tên Claude
+        run: |
+          ids=$(git log --format='%h %an <%ae> / %cn <%ce>' HEAD | grep -iE 'claude|anthropic' || true)
+          msgs=$(git log -i -E --grep='^co-authored-by:.*(claude|anthropic)' --grep='^[^a-z0-9]*generated with \[?claude code' \
+            --grep='^claude-session:' --format='%h %s' HEAD)
+          if [ -n "$ids$msgs" ]; then
+            echo "::error::Có commit ký tên / đứng tên Claude — chủ dự án cấm. Viết lại các commit này (bỏ dòng, đổi tác giả) rồi đẩy lại."
+            [ -n "$ids" ] && printf 'Đứng tên Claude:\n%s\n' "$ids"
+            [ -n "$msgs" ] && printf 'Có dòng ký tên Claude:\n%s\n' "$msgs"
+            exit 1
+          fi
+          echo "OK: $(git rev-list --count HEAD) commit, không có chữ ký / tên Claude"
