@@ -22,7 +22,11 @@ loại máy chủ.
 
 ## Kiểm tra file tải về
 
-Mỗi bản phát hành có:
+**Cách nhanh nhất:** mở https://e-bot.sang0023.io.vn/kiem-tra-plugin, chọn (hoặc kéo thả) file JAR Card2K — trang cho
+biết đó có phải bản chính thức hay không. File không được gửi đi đâu: trình duyệt tự tính mã SHA-256 của file, chỉ mã đó
+được gửi để so với các bản đã ký ở đây. Nhận plugin Card2K từ nguồn khác (nhóm chat, người quen…) thì kiểm tra trước khi cài.
+
+**Tự kiểm bằng máy của bạn** (không cần mạng). Mỗi bản phát hành có:
 
 | File | Là gì |
 |---|---|
