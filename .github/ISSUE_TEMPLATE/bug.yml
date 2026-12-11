@@ -1,4 +1,4 @@
-name: Báo lỗi Card2K
+name: Báo lỗi PluginNap
 description: Gửi lỗi plugin, GUI, cổng nạp hoặc JAR phát hành.
 title: "[Lỗi]: "
 body:
@@ -8,7 +8,7 @@ body:
   - type: input
     id: card2k_version
     attributes:
-      label: Phiên bản Card2K
+      label: Phiên bản PluginNap
       description: Lấy từ /c2k status hoặc tên JAR đã cài.
       placeholder: "1.2.0"
     validations:

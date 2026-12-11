@@ -1,6 +1,6 @@
-# Card2K — bản phát hành
+# PluginNap — bản phát hành
 
-**Card2K** nhận nạp thẻ cào và chuyển khoản ngay trong Minecraft, tự đối soát giao dịch, phát thưởng và lưu lịch sử.
+**PluginNap** (trước đây là **Card2K**) nhận nạp thẻ cào và chuyển khoản ngay trong Minecraft, tự đối soát giao dịch, phát thưởng và lưu lịch sử.
 Chủ máy chủ có thể kết nối [E-Bot](https://e-bot.sang0023.io.vn) để dùng PayOS và quản lý cài đặt trên web.
 
 [Tải bản chính thức](https://github.com/Card2k-net/Card2K-Releases/releases/latest) ·
@@ -39,7 +39,7 @@ chính thức có chữ ký. Khi bản đó lên, tải đúng file trong mục 
 
 | Nền tảng | Tên JAR | Nơi cài | Trạng thái |
 | --- | --- | --- | --- |
-| CraftBukkit / Spigot / Paper / Folia | `Card2K-X.Y.Z.jar` | `plugins/` của máy chủ Minecraft chạy Card2K. | Có trong bản ổn định. |
+| CraftBukkit / Spigot / Paper / Folia | `Card2K-X.Y.Z.jar` | `plugins/` của máy chủ Minecraft chạy PluginNap. | Có trong bản ổn định. |
 | Velocity | `Card2K-X.Y.Z-velocity.jar` | `plugins/` của proxy Velocity. Máy nạp cài JAR Bukkit. | Bản thử đạt trên Velocity 4.3.1 #45, Java 25. |
 | BungeeCord | `Card2K-X.Y.Z-bungeecord.jar` | `plugins/` của proxy BungeeCord. Máy nạp cài JAR Bukkit. | Bản thử đạt trên BungeeCord #2111, Java 21. |
 
@@ -50,7 +50,7 @@ nhận đúng file qua trình tự cập nhật hiện có.
 ### Thiết lập lần đầu
 
 1. Tải JAR cho máy chủ Minecraft, [xác minh file](#kiểm-tra-file-tải-về), rồi chép vào `plugins/`. Bật máy chủ để
-   Card2K tạo thư mục `plugins/Card2K/`.
+   PluginNap tạo thư mục `plugins/Card2K/`.
 2. Chọn phương thức nạp. Với thẻ cào, điền `card.partner_id` và `card.partner_key` trong `secrets.yml`.
    Với SePay hoặc ThueAPIBank, cài ngân hàng trong `banking.yml` và khoá cổng trong `secrets.yml`. Với PayOS,
    gõ `/c2k connect` và thiết lập PayOS trên web E-Bot.
@@ -68,9 +68,9 @@ nhận đúng file qua trình tự cập nhật hiện có.
 
 ### Cập nhật và cài proxy
 
-- **Cập nhật Bukkit.** Sao lưu thư mục Card2K và dữ liệu. Tắt máy chủ, thay JAR cũ bằng JAR mới rồi khởi động.
-  Nếu đã bật tự cập nhật, Card2K có thể đặt sẵn JAR đã xác minh cho lần khởi động tới. Xem `/c2k status`.
-- **Khi có bản proxy chính thức.** Cài JAR đúng nền tảng vào proxy. Chọn một máy nạp chạy Card2K Bukkit, rồi đặt
+- **Cập nhật Bukkit.** Sao lưu thư mục `plugins/Card2K/` và dữ liệu. Tắt máy chủ, thay JAR cũ bằng JAR mới rồi khởi động.
+  Nếu đã bật tự cập nhật, PluginNap có thể đặt sẵn JAR đã xác minh cho lần khởi động tới. Xem `/c2k status`.
+- **Khi có bản proxy chính thức.** Cài JAR đúng nền tảng vào proxy. Chọn một máy nạp chạy PluginNap Bukkit, rồi đặt
   `payment-server=<tên máy nạp>` trong `plugins/card2k/config.properties` trên Velocity hoặc
   `plugins/Card2K/config.properties` trên BungeeCord. Khởi động lại proxy. Người chơi ở máy khác gõ `/napthe`,
   chuyển sang máy nạp rồi bấm **Mở nạp thẻ**. Cập nhật JAR proxy bằng tay.
@@ -78,7 +78,7 @@ nhận đúng file qua trình tự cập nhật hiện có.
 ## Yêu cầu
 
 Minecraft 1.8.8 → 26.x trên CraftBukkit, Spigot, Paper, các fork tương thích và Folia. Các máy chủ này dùng cùng một JAR
-Card2K. Phiên bản Java phải đáp ứng yêu cầu của phần mềm máy chủ bạn cài. Các phiên bản Minecraft và loại client quyết
+PluginNap. Phiên bản Java phải đáp ứng yêu cầu của phần mềm máy chủ bạn cài. Các phiên bản Minecraft và loại client quyết
 định giao diện nạp khả dụng như mô tả ở trên.
 
 ## Xử lý sự cố và hỗ trợ
@@ -94,14 +94,14 @@ Card2K. Phiên bản Java phải đáp ứng yêu cầu của phần mềm máy 
 ### Báo lỗi hoặc góp ý
 
 Chọn mẫu phù hợp trong [GitHub Issues](https://github.com/Card2k-net/Card2K-Releases/issues/new/choose). Báo lỗi nên ghi
-phiên bản Card2K, nền tảng, phiên bản Minecraft/Java, bước tái hiện và đoạn log liên quan đã ẩn dữ liệu nhạy cảm.
+phiên bản PluginNap, nền tảng, phiên bản Minecraft/Java, bước tái hiện và đoạn log liên quan đã ẩn dữ liệu nhạy cảm.
 Issues là công khai. Giữ riêng mật khẩu, token, khoá đối tác, mã thẻ và tệp cấu hình chứa các giá trị đó.
 
 ## Kiểm tra file tải về
 
-**Cách nhanh nhất:** mở https://e-bot.sang0023.io.vn/kiem-tra-plugin, chọn (hoặc kéo thả) file JAR Card2K — trang cho
+**Cách nhanh nhất:** mở https://e-bot.sang0023.io.vn/kiem-tra-plugin, chọn (hoặc kéo thả) file JAR PluginNap — trang cho
 biết đó có phải bản chính thức hay không. File không được gửi đi đâu: trình duyệt tự tính mã SHA-256 của file, chỉ mã đó
-được gửi để so với các bản đã ký ở đây. Nhận plugin Card2K từ nguồn khác (nhóm chat, người quen…) thì kiểm tra trước khi cài.
+được gửi để so với các bản đã ký ở đây. Nhận plugin PluginNap từ nguồn khác (nhóm chat, người quen…) thì kiểm tra trước khi cài.
 
 **Tự kiểm bằng máy của bạn** (không cần mạng). Mỗi bản phát hành có:
 
