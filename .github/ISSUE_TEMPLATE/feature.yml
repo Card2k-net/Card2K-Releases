@@ -1,0 +1,24 @@
+name: Góp ý tính năng
+description: Đề xuất cải tiến PluginNap, bot Discord Minecraft hoặc tài liệu sử dụng.
+title: "[Góp ý]: "
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Phần bạn muốn cải tiến
+      options:
+        - Nạp thẻ hoặc chuyển khoản
+        - Giao diện Java hoặc Bedrock
+        - Velocity hoặc BungeeCord
+        - Bot Discord Minecraft
+        - Cấu hình hoặc tài liệu
+        - Khác
+    validations:
+      required: true
+  - type: textarea
+    id: request
+    attributes:
+      label: Bạn muốn làm được gì?
+      description: Mô tả tình huống sử dụng và tính năng bạn mong muốn. Ví dụ cụ thể giúp nhóm hiểu đúng.
+    validations:
+      required: true
