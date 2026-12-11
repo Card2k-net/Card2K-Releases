@@ -1,0 +1,48 @@
+name: Báo lỗi Card2K
+description: Gửi lỗi plugin, GUI, cổng nạp hoặc JAR phát hành.
+title: "[Lỗi]: "
+body:
+  - type: markdown
+    attributes:
+      value: Issues là công khai. Hãy che token, khoá, mật khẩu, mã thẻ và thông tin giao dịch trong log hoặc ảnh.
+  - type: input
+    id: card2k_version
+    attributes:
+      label: Phiên bản Card2K
+      description: Lấy từ /c2k status hoặc tên JAR đã cài.
+      placeholder: "1.2.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Nền tảng xảy ra lỗi
+      options:
+        - CraftBukkit hoặc Spigot
+        - Paper hoặc fork của Paper
+        - Folia
+        - Velocity
+        - BungeeCord
+        - Khác hoặc chưa rõ
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Phiên bản server, Java và client
+      description: Ghi thêm Java PC hoặc Bedrock PC/điện thoại nếu lỗi liên quan giao diện.
+      placeholder: "Paper 1.21.11, Java 21, Bedrock Android qua Geyser/Floodgate"
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Các bước tái hiện
+      description: Ghi lệnh hoặc thao tác, kết quả bạn mong đợi và kết quả thực tế.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Đoạn log hoặc ảnh liên quan
+      description: Chỉ dán phần liên quan đã che dữ liệu nhạy cảm. Giữ tên lỗi và dấu thời gian nếu có.

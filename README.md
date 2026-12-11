@@ -3,7 +3,10 @@
 **Card2K** nhận nạp thẻ cào và chuyển khoản ngay trong Minecraft, tự đối soát giao dịch, phát thưởng và lưu lịch sử.
 Chủ máy chủ có thể kết nối [E-Bot](https://e-bot.sang0023.io.vn) để dùng PayOS và quản lý cài đặt trên web.
 
-Repo này chỉ chứa **file phát hành** (JAR đã ký) để tải về, không có mã nguồn.
+[Tải bản chính thức](https://github.com/Card2k-net/Card2K-Releases/releases/latest) ·
+[Chọn JAR theo nền tảng](#chọn-jar-theo-nền-tảng) ·
+[Thiết lập lần đầu](#thiết-lập-lần-đầu) ·
+[Báo lỗi hoặc góp ý](#báo-lỗi-hoặc-góp-ý)
 
 ## Tính năng
 
@@ -29,21 +32,70 @@ Bot Discord Minecraft chạy bằng token của máy chủ và cần tính năng
 
 Kiểm tra bot trong Minecraft bằng `/c2k discord status`. Nếu chỉ cần thông báo giao dịch, dùng Discord Webhook.
 
-## Tải về
+## Chọn JAR theo nền tảng
 
-Bản mới nhất: **https://github.com/Card2k-net/Card2K-Releases/releases/latest**
+Bản ổn định **1.2.0** hiện có JAR Bukkit. Hai JAR Velocity và BungeeCord đã qua kiểm thử, đang chờ bản phát hành
+chính thức có chữ ký. Khi bản đó lên, tải đúng file trong mục **Assets** của cùng một release.
 
-1. Tải file `Card2K-x.y.z.jar` ở mục **Assets** cho máy chủ Bukkit, Spigot, Paper, Folia hoặc fork tương thích.
-2. Tắt máy chủ, xoá file Card2K cũ trong thư mục `plugins/`, chép file mới vào.
-3. Bật máy chủ lại.
+| Nền tảng | Tên JAR | Nơi cài | Trạng thái |
+| --- | --- | --- | --- |
+| CraftBukkit / Spigot / Paper / Folia | `Card2K-X.Y.Z.jar` | `plugins/` của máy chủ Minecraft chạy Card2K. | Có trong bản ổn định. |
+| Velocity | `Card2K-X.Y.Z-velocity.jar` | `plugins/` của proxy Velocity. Máy nạp cài JAR Bukkit. | Bản thử đạt trên Velocity 4.3.1 #45, Java 25. |
+| BungeeCord | `Card2K-X.Y.Z-bungeecord.jar` | `plugins/` của proxy BungeeCord. Máy nạp cài JAR Bukkit. | Bản thử đạt trên BungeeCord #2111, Java 21. |
 
-Từ bản 1.0.3, plugin tự báo khi có bản mới: trong console và cho admin khi vào game (`/c2k status` cũng hiện).
+Từ bản đầu tiên có proxy, **cả ba JAR phát hành cùng phiên bản và cùng tag**. Mỗi JAR đi kèm SHA-256 và chữ ký
+riêng. Công bố bản phát hành sau khi cả ba bộ file đã tải lên và đối chiếu. Giữ tên JAR Bukkit để máy chủ cũ tiếp tục
+nhận đúng file qua trình tự cập nhật hiện có.
+
+### Thiết lập lần đầu
+
+1. Tải JAR cho máy chủ Minecraft, [xác minh file](#kiểm-tra-file-tải-về), rồi chép vào `plugins/`. Bật máy chủ để
+   Card2K tạo thư mục `plugins/Card2K/`.
+2. Chọn phương thức nạp. Với thẻ cào, điền `card.partner_id` và `card.partner_key` trong `secrets.yml`.
+   Với SePay hoặc ThueAPIBank, cài ngân hàng trong `banking.yml` và khoá cổng trong `secrets.yml`. Với PayOS,
+   gõ `/c2k connect` và thiết lập PayOS trên web E-Bot.
+3. Đặt phần thưởng trong `rewards.yml`. Dùng `/c2k thuong xem <số tiền>` để xem trước các lệnh thưởng, rồi gõ
+   `/c2k reload` sau khi lưu cấu hình.
+4. Gõ `/c2k status`. Thử `/napthe` và `/napbank gui` bằng tài khoản người chơi để xem giao diện đã mở đúng.
+
+| File cấu hình trong bản 1.2.0 | Dùng để làm gì |
+| --- | --- |
+| `config.yml` và `banking.yml` | Bật phương thức nạp, chọn nhà mạng, mệnh giá và cấu hình cổng chuyển khoản. |
+| `gui.yml` và `messages.yml` | Chỉnh menu, chữ Dialog/Form và thông báo trong Minecraft. |
+| `rewards.yml` | Đặt tỷ lệ, mốc, lệnh thưởng và khuyến mãi. |
+| `secrets.yml` | Lưu khoá cổng thanh toán và token. Giữ riêng file này cùng các bản sao lưu. |
+| `ebot.yml` và `discord.yml` | Thiết lập kết nối E-Bot và bot Discord riêng. Các tài liệu cấu hình chi tiết do plugin tạo trong cùng thư mục. |
+
+### Cập nhật và cài proxy
+
+- **Cập nhật Bukkit.** Sao lưu thư mục Card2K và dữ liệu. Tắt máy chủ, thay JAR cũ bằng JAR mới rồi khởi động.
+  Nếu đã bật tự cập nhật, Card2K có thể đặt sẵn JAR đã xác minh cho lần khởi động tới. Xem `/c2k status`.
+- **Khi có bản proxy chính thức.** Cài JAR đúng nền tảng vào proxy. Chọn một máy nạp chạy Card2K Bukkit, rồi đặt
+  `payment-server=<tên máy nạp>` trong `plugins/card2k/config.properties` trên Velocity hoặc
+  `plugins/Card2K/config.properties` trên BungeeCord. Khởi động lại proxy. Người chơi ở máy khác gõ `/napthe`,
+  chuyển sang máy nạp rồi bấm **Mở nạp thẻ**. Cập nhật JAR proxy bằng tay.
 
 ## Yêu cầu
 
 Minecraft 1.8.8 → 26.x trên CraftBukkit, Spigot, Paper, các fork tương thích và Folia. Các máy chủ này dùng cùng một JAR
 Card2K. Phiên bản Java phải đáp ứng yêu cầu của phần mềm máy chủ bạn cài. Các phiên bản Minecraft và loại client quyết
 định giao diện nạp khả dụng như mô tả ở trên.
+
+## Xử lý sự cố và hỗ trợ
+
+| Hiện tượng | Kiểm tra trước |
+| --- | --- |
+| Plugin không lên sau khi thay JAR | Kiểm tên JAR và nền tảng, phiên bản Java, log khi khởi động và chữ ký của JAR. |
+| Không thấy Dialog trên Java | Kiểm phiên bản client và Paper. Trên phiên bản cũ, mở menu rương bằng `/napthe gui`. |
+| Bedrock hiện menu rương | Kiểm Geyser/Floodgate và `gui.screen`. Cài Floodgate ở máy nhận giao diện theo cách triển khai của máy chủ. |
+| QR hoặc cổng nạp chưa hoạt động | Kiểm phương thức đang bật, nguồn cấu hình đang dùng trong `/c2k status` và trạng thái ghép nối E-Bot nếu dùng PayOS. |
+| Bot Discord không chạy | Gõ `/c2k discord status` để xem gói tính năng, kết nối và quyền kênh. |
+
+### Báo lỗi hoặc góp ý
+
+Chọn mẫu phù hợp trong [GitHub Issues](https://github.com/Card2k-net/Card2K-Releases/issues/new/choose). Báo lỗi nên ghi
+phiên bản Card2K, nền tảng, phiên bản Minecraft/Java, bước tái hiện và đoạn log liên quan đã ẩn dữ liệu nhạy cảm.
+Issues là công khai. Giữ riêng mật khẩu, token, khoá đối tác, mã thẻ và tệp cấu hình chứa các giá trị đó.
 
 ## Kiểm tra file tải về
 
